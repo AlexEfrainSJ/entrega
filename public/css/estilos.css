@@ -1,0 +1,141 @@
+:root {
+  --verde: #0b4f4a;
+  --verde-claro: #e4efed;
+  --arena: #f6f1e7;
+  --texto: #1f2933;
+  --gris: #6b7280;
+  --borde: #d9d4c7;
+  --dorado: #c8a24a;
+  --ok: #2e8b57;
+  --aviso: #d99a00;
+  --peligro: #c0392b;
+  --info: #3b6ea5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--arena);
+  line-height: 1.5;
+}
+
+a { color: var(--verde); }
+
+/* Barra superior del personal */
+.barra {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 12px 24px; color: #fff; background: var(--verde);
+  border-bottom: 4px solid var(--dorado);
+}
+.barra a { color: #fff; text-decoration: none; }
+.marca { font-weight: 700; font-size: 1.1rem; }
+.marca small { margin-left: 6px; font-weight: 400; opacity: .8; }
+.barra nav { display: flex; flex: 1; flex-wrap: wrap; gap: 4px; }
+.barra nav a { padding: 6px 12px; border-radius: 6px; }
+.barra nav a:hover, .barra nav a.activo { background: rgba(255, 255, 255, .18); }
+.usuario { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { margin: 0 0 16px; font-size: 1.5rem; color: var(--verde); }
+h2 { margin: 28px 0 10px; font-size: 1.1rem; color: var(--verde); }
+
+/* Contenedores */
+.caja {
+  margin-bottom: 18px; padding: 18px; background: #fff;
+  border: 1px solid var(--borde); border-radius: 10px;
+}
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tarjeta {
+  padding: 14px; font-size: .9rem; color: var(--gris); background: #fff;
+  border: 1px solid var(--borde); border-top: 4px solid var(--verde); border-radius: 10px;
+}
+.tarjeta span { display: block; font-size: 1.8rem; font-weight: 700; color: var(--texto); }
+.tarjeta.verde { border-top-color: var(--ok); }
+.tarjeta.amarillo { border-top-color: var(--aviso); }
+.tarjeta.rojo { border-top-color: var(--peligro); }
+.tarjeta.atendida { border-top-color: var(--info); }
+
+/* Tablas */
+.tabla-scroll { overflow-x: auto; }
+table {
+  width: 100%; border-collapse: collapse; font-size: .92rem; background: #fff;
+  border: 1px solid var(--borde);
+}
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+th { font-weight: 600; color: var(--verde); background: var(--verde-claro); }
+
+/* Formularios */
+label { display: block; margin: 12px 0 4px; font-size: .88rem; color: var(--gris); }
+input, select, textarea {
+  width: 100%; padding: 9px 11px; font: inherit; color: var(--texto);
+  background: #fff; border: 1px solid var(--borde); border-radius: 7px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--verde-claro); border-color: var(--verde); }
+input[type=checkbox] { width: auto; margin-right: 6px; }
+.check { display: flex; align-items: center; margin: 6px 0; color: var(--texto); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; }
+
+/* Botones */
+.btn {
+  display: inline-block; padding: 9px 18px; font: inherit; font-weight: 600;
+  color: #fff; text-decoration: none; background: var(--verde);
+  border: 0; border-radius: 7px; cursor: pointer;
+}
+.btn:hover { background: #093f3b; }
+.btn.sec { color: var(--verde); background: var(--verde-claro); }
+.btn.peligro { background: var(--peligro); }
+.btn.chico { padding: 5px 12px; font-size: .85rem; }
+
+/* Semáforo y avisos */
+.sem {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: .8rem; font-weight: 600; color: #fff;
+}
+.sem.verde { background: var(--ok); }
+.sem.amarillo { background: var(--aviso); }
+.sem.rojo { background: var(--peligro); }
+.sem.atendida { background: var(--info); }
+.aviso { margin-bottom: 16px; padding: 10px 14px; border-radius: 8px; }
+.aviso.ok { color: #1d6b43; background: #e3f3ea; }
+.aviso.error { color: #9b2c20; background: #fbe7e4; }
+.aviso ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* Datos y línea de tiempo */
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 20px; margin: 0 0 12px; }
+.datos dt { font-size: .8rem; color: var(--gris); }
+.datos dd { margin: 0 0 6px; font-weight: 500; }
+.linea { margin: 0 0 0 6px; padding: 0 0 0 14px; border-left: 3px solid var(--borde); }
+.linea li { position: relative; margin-bottom: 12px; list-style: none; }
+.linea li::before {
+  content: ''; position: absolute; left: -21px; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--dorado);
+}
+.linea small { color: var(--gris); }
+
+/* Barras de reportes */
+.barra-graf { height: 10px; overflow: hidden; background: var(--verde-claro); border-radius: 5px; }
+.barra-graf i { display: block; height: 100%; background: var(--verde); }
+
+/* Público */
+.portada { padding: 32px 24px; color: #fff; background: var(--verde); border-bottom: 4px solid var(--dorado); }
+.portada h1 { margin: 0; color: #fff; }
+.publico { max-width: 760px; margin: 0 auto; padding: 24px; }
+.chat { min-height: 60px; padding: 14px; background: #fff; border: 1px solid var(--borde); border-radius: 10px; }
+
+/* Documentos imprimibles */
+.hoja { max-width: 760px; margin: 20px auto; padding: 36px; background: #fff; border: 1px solid var(--borde); }
+@media print {
+  body { background: #fff; }
+  .no-imprimir { display: none; }
+  .hoja { margin: 0; padding: 0; border: 0; }
+}
+
+/* Escudo del municipio */
+.logo { display: block; width: auto; border-radius: 8px; }
+.logo-barra { height: 44px; }
+.logo-portada { height: 110px; }
+.logo-hoja { height: 90px; margin: 0 auto 10px; }
+.marca { display: flex; align-items: center; gap: 12px; }
